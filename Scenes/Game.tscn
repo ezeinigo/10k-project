@@ -1,0 +1,584 @@
+[gd_scene load_steps=16 format=3 uid="uid://dax756nn5f8iu"]
+
+[ext_resource type="Script" uid="uid://7h7le20fclav" path="res://Scripts/Systems/GameHandler.gd" id="1_iukft"]
+[ext_resource type="PackedScene" uid="uid://cdhkplu4iwmyd" path="res://Scenes/NarrationTextbox.tscn" id="2_gl6un"]
+[ext_resource type="Script" uid="uid://ej0g5iuxcpig" path="res://Scripts/Systems/NarrationView.gd" id="2_j5yw3"]
+[ext_resource type="Script" uid="uid://5g1cnxj7ldpq" path="res://Scripts/Systems/SwipePager.gd" id="2_kldst"]
+[ext_resource type="Theme" uid="uid://ccv4h2fc73ulg" path="res://Resources/Themes/MenuTheme.tres" id="3_2irst"]
+[ext_resource type="Texture2D" uid="uid://c7qdksmi45he7" path="res://icon.svg" id="3_7lihs"]
+[ext_resource type="Script" uid="uid://46jycgpro05p" path="res://Scripts/Systems/ChangeMenuPage.gd" id="4_3so38"]
+[ext_resource type="Script" uid="uid://dbf0sets52xol" path="res://Scripts/Systems/VerticalDragScroll.gd" id="4_b2bpf"]
+[ext_resource type="FontFile" uid="uid://crpmior00xco5" path="res://Resources/Fonts/Inconsolata-Bold.ttf" id="5_2irst"]
+[ext_resource type="Script" uid="uid://dq2qlvns20iy8" path="res://Scripts/Systems/InventoryPage.gd" id="5_bf53h"]
+[ext_resource type="PackedScene" uid="uid://duly04o2scvqd" path="res://Scenes/ItemPill.tscn" id="7_71axn"]
+[ext_resource type="PackedScene" uid="uid://dfxhuk1hp03re" path="res://Scenes/ItemUseButton.tscn" id="8_dahhg"]
+
+[sub_resource type="ButtonGroup" id="ButtonGroup_fgofq"]
+
+[sub_resource type="ButtonGroup" id="ButtonGroup_7lihs"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fgofq"]
+bg_color = Color(0.129412, 0.129412, 0.129412, 1)
+
+[node name="Game" type="Control"]
+layout_mode = 3
+anchor_right = 0.937
+anchor_bottom = 2.963
+offset_right = 0.575928
+offset_bottom = -0.0240479
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme = ExtResource("3_2irst")
+script = ExtResource("1_iukft")
+
+[node name="Background" type="PanelContainer" parent="."]
+layout_mode = 0
+offset_right = 1080.0
+offset_bottom = 1920.0
+
+[node name="SwipePager" type="ScrollContainer" parent="Background"]
+layout_mode = 2
+horizontal_scroll_mode = 3
+vertical_scroll_mode = 0
+script = ExtResource("2_kldst")
+
+[node name="Pages" type="HBoxContainer" parent="Background/SwipePager"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="Menu" type="MarginContainer" parent="Background/SwipePager/Pages"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+mouse_filter = 2
+theme = ExtResource("3_2irst")
+theme_override_constants/margin_left = 30
+theme_override_constants/margin_top = 30
+theme_override_constants/margin_right = 30
+theme_override_constants/margin_bottom = 30
+
+[node name="Container" type="VBoxContainer" parent="Background/SwipePager/Pages/Menu"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+script = ExtResource("4_3so38")
+
+[node name="TopTabs" type="HBoxContainer" parent="Background/SwipePager/Pages/Menu/Container"]
+layout_mode = 2
+
+[node name="CharacterButton" type="Button" parent="Background/SwipePager/Pages/Menu/Container/TopTabs"]
+layout_mode = 2
+size_flags_horizontal = 3
+focus_mode = 0
+toggle_mode = true
+button_group = SubResource("ButtonGroup_fgofq")
+text = "Character"
+icon = ExtResource("3_7lihs")
+icon_alignment = 1
+vertical_icon_alignment = 0
+
+[node name="InventoryButton" type="Button" parent="Background/SwipePager/Pages/Menu/Container/TopTabs"]
+layout_mode = 2
+size_flags_horizontal = 3
+focus_mode = 0
+toggle_mode = true
+button_pressed = true
+button_group = SubResource("ButtonGroup_fgofq")
+text = "Inventory"
+icon = ExtResource("3_7lihs")
+icon_alignment = 1
+vertical_icon_alignment = 0
+
+[node name="MapButton" type="Button" parent="Background/SwipePager/Pages/Menu/Container/TopTabs"]
+layout_mode = 2
+size_flags_horizontal = 3
+focus_mode = 0
+toggle_mode = true
+button_group = SubResource("ButtonGroup_fgofq")
+text = "Map"
+icon = ExtResource("3_7lihs")
+icon_alignment = 1
+vertical_icon_alignment = 0
+
+[node name="JournalButton" type="Button" parent="Background/SwipePager/Pages/Menu/Container/TopTabs"]
+layout_mode = 2
+size_flags_horizontal = 3
+focus_mode = 0
+toggle_mode = true
+button_group = SubResource("ButtonGroup_fgofq")
+text = "Journal"
+icon = ExtResource("3_7lihs")
+icon_alignment = 1
+vertical_icon_alignment = 0
+
+[node name="SettingsButton" type="Button" parent="Background/SwipePager/Pages/Menu/Container/TopTabs"]
+layout_mode = 2
+size_flags_horizontal = 3
+focus_mode = 0
+toggle_mode = true
+button_group = SubResource("ButtonGroup_fgofq")
+text = "Settings"
+icon = ExtResource("3_7lihs")
+icon_alignment = 1
+vertical_icon_alignment = 0
+
+[node name="Pages" type="Control" parent="Background/SwipePager/Pages/Menu/Container"]
+layout_mode = 2
+
+[node name="CharacterPage" type="GridContainer" parent="Background/SwipePager/Pages/Menu/Container/Pages"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="InventoryPage" type="VBoxContainer" parent="Background/SwipePager/Pages/Menu/Container/Pages"]
+visible = false
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 1608.0
+grow_horizontal = 2
+script = ExtResource("5_bf53h")
+
+[node name="TopBoxContainer" type="HBoxContainer" parent="Background/SwipePager/Pages/Menu/Container/Pages/InventoryPage"]
+layout_mode = 2
+
+[node name="InventoryList" type="MarginContainer" parent="Background/SwipePager/Pages/Menu/Container/Pages/InventoryPage/TopBoxContainer"]
+custom_minimum_size = Vector2(0, 1200)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="ItemList" type="ItemList" parent="Background/SwipePager/Pages/Menu/Container/Pages/InventoryPage/TopBoxContainer/InventoryList"]
+custom_minimum_size = Vector2(500, 0)
+layout_mode = 2
+size_flags_horizontal = 0
+focus_mode = 0
+theme_override_constants/v_separation = 20
+theme_override_constants/h_separation = 20
+auto_width = true
+
+[node name="CategoryList" type="MarginContainer" parent="Background/SwipePager/Pages/Menu/Container/Pages/InventoryPage/TopBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="Container" type="VBoxContainer" parent="Background/SwipePager/Pages/Menu/Container/Pages/InventoryPage/TopBoxContainer/CategoryList"]
+layout_mode = 2
+
+[node name="AccessoriesButton" type="Button" parent="Background/SwipePager/Pages/Menu/Container/Pages/InventoryPage/TopBoxContainer/CategoryList/Container"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+focus_mode = 0
+toggle_mode = true
+button_group = SubResource("ButtonGroup_7lihs")
+text = "Accessories"
+
+[node name="TopsButton" type="Button" parent="Background/SwipePager/Pages/Menu/Container/Pages/InventoryPage/TopBoxContainer/CategoryList/Container"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+focus_mode = 0
+toggle_mode = true
+button_group = SubResource("ButtonGroup_7lihs")
+text = "Tops"
+
+[node name="BottomsButton" type="Button" parent="Background/SwipePager/Pages/Menu/Container/Pages/InventoryPage/TopBoxContainer/CategoryList/Container"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+focus_mode = 0
+toggle_mode = true
+button_group = SubResource("ButtonGroup_7lihs")
+text = "Bottoms"
+
+[node name="WeaponsButton" type="Button" parent="Background/SwipePager/Pages/Menu/Container/Pages/InventoryPage/TopBoxContainer/CategoryList/Container"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+focus_mode = 0
+toggle_mode = true
+button_group = SubResource("ButtonGroup_7lihs")
+text = "Weapons"
+
+[node name="CyberwaresButton" type="Button" parent="Background/SwipePager/Pages/Menu/Container/Pages/InventoryPage/TopBoxContainer/CategoryList/Container"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+focus_mode = 0
+toggle_mode = true
+button_group = SubResource("ButtonGroup_7lihs")
+text = "Cyberwares"
+
+[node name="ConsumablesButton" type="Button" parent="Background/SwipePager/Pages/Menu/Container/Pages/InventoryPage/TopBoxContainer/CategoryList/Container"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+focus_mode = 0
+toggle_mode = true
+button_pressed = true
+button_group = SubResource("ButtonGroup_7lihs")
+text = "Consumables"
+
+[node name="SkillsButton" type="Button" parent="Background/SwipePager/Pages/Menu/Container/Pages/InventoryPage/TopBoxContainer/CategoryList/Container"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+focus_mode = 0
+toggle_mode = true
+button_group = SubResource("ButtonGroup_7lihs")
+text = "Skills"
+
+[node name="CharacterImage" type="MarginContainer" parent="Background/SwipePager/Pages/Menu/Container/Pages/InventoryPage/TopBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_bottom = 10
+
+[node name="Texture" type="TextureRect" parent="Background/SwipePager/Pages/Menu/Container/Pages/InventoryPage/TopBoxContainer/CharacterImage"]
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+texture = ExtResource("3_7lihs")
+
+[node name="ItemInfo" type="MarginContainer" parent="Background/SwipePager/Pages/Menu/Container/Pages/InventoryPage"]
+custom_minimum_size = Vector2(0, 400)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/margin_top = 10
+
+[node name="Panel" type="Panel" parent="Background/SwipePager/Pages/Menu/Container/Pages/InventoryPage/ItemInfo"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_fgofq")
+
+[node name="TextMargin" type="MarginContainer" parent="Background/SwipePager/Pages/Menu/Container/Pages/InventoryPage/ItemInfo"]
+layout_mode = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="Container" type="VBoxContainer" parent="Background/SwipePager/Pages/Menu/Container/Pages/InventoryPage/ItemInfo/TextMargin"]
+layout_mode = 2
+
+[node name="TopNameContainer" type="HBoxContainer" parent="Background/SwipePager/Pages/Menu/Container/Pages/InventoryPage/ItemInfo/TextMargin/Container"]
+layout_mode = 2
+
+[node name="ItemName" type="Label" parent="Background/SwipePager/Pages/Menu/Container/Pages/InventoryPage/ItemInfo/TextMargin/Container/TopNameContainer"]
+layout_mode = 2
+size_flags_vertical = 0
+theme_override_fonts/font = ExtResource("5_2irst")
+theme_override_font_sizes/font_size = 50
+text = "ItemName"
+
+[node name="ItemPillContainer" type="HBoxContainer" parent="Background/SwipePager/Pages/Menu/Container/Pages/InventoryPage/ItemInfo/TextMargin/Container/TopNameContainer"]
+layout_mode = 2
+size_flags_horizontal = 10
+theme_override_constants/separation = 30
+
+[node name="ItemPill" parent="Background/SwipePager/Pages/Menu/Container/Pages/InventoryPage/ItemInfo/TextMargin/Container/TopNameContainer/ItemPillContainer" instance=ExtResource("7_71axn")]
+layout_mode = 2
+
+[node name="ItemDescription" type="RichTextLabel" parent="Background/SwipePager/Pages/Menu/Container/Pages/InventoryPage/ItemInfo/TextMargin/Container"]
+layout_mode = 2
+size_flags_vertical = 3
+bbcode_enabled = true
+text = "ItemDescription"
+fit_content = true
+scroll_active = false
+horizontal_alignment = 3
+justification_flags = 35
+
+[node name="ItemEffects" type="RichTextLabel" parent="Background/SwipePager/Pages/Menu/Container/Pages/InventoryPage/ItemInfo/TextMargin/Container"]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+size_flags_vertical = 2
+bbcode_enabled = true
+text = "ItemEffects"
+horizontal_alignment = 2
+
+[node name="ButtonBoxContainer" type="HBoxContainer" parent="Background/SwipePager/Pages/Menu/Container/Pages/InventoryPage"]
+layout_mode = 2
+
+[node name="ItemUseButton" parent="Background/SwipePager/Pages/Menu/Container/Pages/InventoryPage/ButtonBoxContainer" instance=ExtResource("8_dahhg")]
+visible = false
+layout_mode = 2
+
+[node name="MapPage" type="GridContainer" parent="Background/SwipePager/Pages/Menu/Container/Pages"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="JournalPage" type="GridContainer" parent="Background/SwipePager/Pages/Menu/Container/Pages"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="SettingsPage" type="VBoxContainer" parent="Background/SwipePager/Pages/Menu/Container/Pages"]
+visible = false
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 404.0
+grow_horizontal = 2
+
+[node name="SettingList" type="MarginContainer" parent="Background/SwipePager/Pages/Menu/Container/Pages/SettingsPage"]
+custom_minimum_size = Vector2(0, 1500)
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="ScrollContainer" type="ScrollContainer" parent="Background/SwipePager/Pages/Menu/Container/Pages/SettingsPage/SettingList"]
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Background/SwipePager/Pages/Menu/Container/Pages/SettingsPage/SettingList/ScrollContainer"]
+layout_mode = 2
+size_flags_horizontal = 6
+size_flags_vertical = 6
+theme_override_constants/separation = 50
+
+[node name="TextDisplaySection" type="VBoxContainer" parent="Background/SwipePager/Pages/Menu/Container/Pages/SettingsPage/SettingList/ScrollContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Background/SwipePager/Pages/Menu/Container/Pages/SettingsPage/SettingList/ScrollContainer/VBoxContainer/TextDisplaySection"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("5_2irst")
+theme_override_font_sizes/font_size = 70
+text = "Text display"
+uppercase = true
+
+[node name="FontFaceButton" type="Button" parent="Background/SwipePager/Pages/Menu/Container/Pages/SettingsPage/SettingList/ScrollContainer/VBoxContainer/TextDisplaySection"]
+layout_mode = 2
+focus_mode = 0
+theme_override_font_sizes/font_size = 50
+text = " Font Face:                      SERIF"
+alignment = 0
+
+[node name="FontSizeButton" type="Button" parent="Background/SwipePager/Pages/Menu/Container/Pages/SettingsPage/SettingList/ScrollContainer/VBoxContainer/TextDisplaySection"]
+layout_mode = 2
+focus_mode = 0
+theme_override_font_sizes/font_size = 50
+text = " Font Size:                         30 "
+alignment = 0
+
+[node name="TextSpeedButton" type="Button" parent="Background/SwipePager/Pages/Menu/Container/Pages/SettingsPage/SettingList/ScrollContainer/VBoxContainer/TextDisplaySection"]
+layout_mode = 2
+focus_mode = 0
+theme_override_font_sizes/font_size = 50
+text = " Text Reveal Speed:                 30 "
+alignment = 0
+
+[node name="TextColorButton" type="Button" parent="Background/SwipePager/Pages/Menu/Container/Pages/SettingsPage/SettingList/ScrollContainer/VBoxContainer/TextDisplaySection"]
+layout_mode = 2
+focus_mode = 0
+theme_override_font_sizes/font_size = 50
+text = " Color Coded Dialogue:         ENABLED "
+alignment = 0
+
+[node name="ProfanityButton" type="Button" parent="Background/SwipePager/Pages/Menu/Container/Pages/SettingsPage/SettingList/ScrollContainer/VBoxContainer/TextDisplaySection"]
+layout_mode = 2
+focus_mode = 0
+theme_override_font_sizes/font_size = 50
+text = " Profanity Filter:            DISABLED "
+alignment = 0
+
+[node name="AudioSection" type="VBoxContainer" parent="Background/SwipePager/Pages/Menu/Container/Pages/SettingsPage/SettingList/ScrollContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Background/SwipePager/Pages/Menu/Container/Pages/SettingsPage/SettingList/ScrollContainer/VBoxContainer/AudioSection"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("5_2irst")
+theme_override_font_sizes/font_size = 70
+text = "audio"
+uppercase = true
+
+[node name="MasterVolume" type="Button" parent="Background/SwipePager/Pages/Menu/Container/Pages/SettingsPage/SettingList/ScrollContainer/VBoxContainer/AudioSection"]
+layout_mode = 2
+focus_mode = 0
+theme_override_font_sizes/font_size = 50
+text = " Master Volume:                    100"
+alignment = 0
+
+[node name="MusicVolume" type="Button" parent="Background/SwipePager/Pages/Menu/Container/Pages/SettingsPage/SettingList/ScrollContainer/VBoxContainer/AudioSection"]
+layout_mode = 2
+focus_mode = 0
+theme_override_font_sizes/font_size = 50
+text = " Music Volume:                     100"
+alignment = 0
+
+[node name="AmbienceVolume" type="Button" parent="Background/SwipePager/Pages/Menu/Container/Pages/SettingsPage/SettingList/ScrollContainer/VBoxContainer/AudioSection"]
+layout_mode = 2
+focus_mode = 0
+theme_override_font_sizes/font_size = 50
+text = " Ambience Volume:                  100"
+alignment = 0
+
+[node name="SfxVolume" type="Button" parent="Background/SwipePager/Pages/Menu/Container/Pages/SettingsPage/SettingList/ScrollContainer/VBoxContainer/AudioSection"]
+layout_mode = 2
+focus_mode = 0
+theme_override_font_sizes/font_size = 50
+text = " SFX Volume:                       100"
+alignment = 0
+
+[node name="GameplaySection" type="VBoxContainer" parent="Background/SwipePager/Pages/Menu/Container/Pages/SettingsPage/SettingList/ScrollContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Background/SwipePager/Pages/Menu/Container/Pages/SettingsPage/SettingList/ScrollContainer/VBoxContainer/GameplaySection"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("5_2irst")
+theme_override_font_sizes/font_size = 70
+text = "gameplay"
+uppercase = true
+
+[node name="SkipCombatButton" type="Button" parent="Background/SwipePager/Pages/Menu/Container/Pages/SettingsPage/SettingList/ScrollContainer/VBoxContainer/GameplaySection"]
+layout_mode = 2
+focus_mode = 0
+theme_override_font_sizes/font_size = 50
+text = " d20 Combat:                   ENABLED"
+alignment = 0
+
+[node name="RngBiasButton" type="Button" parent="Background/SwipePager/Pages/Menu/Container/Pages/SettingsPage/SettingList/ScrollContainer/VBoxContainer/GameplaySection"]
+layout_mode = 2
+focus_mode = 0
+theme_override_font_sizes/font_size = 50
+text = " d20 RNG Bias:                       0"
+alignment = 0
+
+[node name="ShowRepButton" type="Button" parent="Background/SwipePager/Pages/Menu/Container/Pages/SettingsPage/SettingList/ScrollContainer/VBoxContainer/GameplaySection"]
+layout_mode = 2
+focus_mode = 0
+theme_override_font_sizes/font_size = 50
+text = " Show Reputation Changes:      ENABLED"
+alignment = 0
+
+[node name="ShowDCButton" type="Button" parent="Background/SwipePager/Pages/Menu/Container/Pages/SettingsPage/SettingList/ScrollContainer/VBoxContainer/GameplaySection"]
+layout_mode = 2
+focus_mode = 0
+theme_override_font_sizes/font_size = 50
+text = " Show Choice DC:               ENABLED"
+alignment = 0
+
+[node name="UndoButton" type="Button" parent="Background/SwipePager/Pages/Menu/Container/Pages/SettingsPage/SettingList/ScrollContainer/VBoxContainer/GameplaySection"]
+layout_mode = 2
+focus_mode = 0
+theme_override_font_sizes/font_size = 50
+text = " Undo Choice:                  ENABLED"
+alignment = 0
+
+[node name="SettingInfo" type="MarginContainer" parent="Background/SwipePager/Pages/Menu/Container/Pages/SettingsPage"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/margin_top = 10
+
+[node name="Panel" type="Panel" parent="Background/SwipePager/Pages/Menu/Container/Pages/SettingsPage/SettingInfo"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_fgofq")
+
+[node name="TextMargin" type="MarginContainer" parent="Background/SwipePager/Pages/Menu/Container/Pages/SettingsPage/SettingInfo"]
+layout_mode = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="Container" type="VBoxContainer" parent="Background/SwipePager/Pages/Menu/Container/Pages/SettingsPage/SettingInfo/TextMargin"]
+layout_mode = 2
+
+[node name="SettingName" type="Label" parent="Background/SwipePager/Pages/Menu/Container/Pages/SettingsPage/SettingInfo/TextMargin/Container"]
+layout_mode = 2
+size_flags_vertical = 0
+theme_override_fonts/font = ExtResource("5_2irst")
+theme_override_font_sizes/font_size = 50
+text = "SettingName"
+
+[node name="SettingDescription" type="RichTextLabel" parent="Background/SwipePager/Pages/Menu/Container/Pages/SettingsPage/SettingInfo/TextMargin/Container"]
+layout_mode = 2
+size_flags_vertical = 3
+bbcode_enabled = true
+text = "SettingDescription"
+fit_content = true
+scroll_active = false
+horizontal_alignment = 3
+justification_flags = 35
+
+[node name="Narration" type="MarginContainer" parent="Background/SwipePager/Pages"]
+visible = false
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+mouse_filter = 2
+theme_override_constants/margin_left = 30
+theme_override_constants/margin_top = 30
+theme_override_constants/margin_right = 30
+theme_override_constants/margin_bottom = 30
+
+[node name="Container" type="VBoxContainer" parent="Background/SwipePager/Pages/Narration"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+script = ExtResource("2_j5yw3")
+
+[node name="NarrationScrollContainer" type="ScrollContainer" parent="Background/SwipePager/Pages/Narration/Container"]
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 0
+horizontal_scroll_mode = 0
+script = ExtResource("4_b2bpf")
+
+[node name="NarrationTextContainer" type="VBoxContainer" parent="Background/SwipePager/Pages/Narration/Container/NarrationScrollContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="NarrationText" parent="Background/SwipePager/Pages/Narration/Container/NarrationScrollContainer/NarrationTextContainer" instance=ExtResource("2_gl6un")]
+visible = false
+layout_mode = 2
+mouse_filter = 1
+text = "Lorem Ipsum"
+
+[node name="ChoiceContainer" type="VBoxContainer" parent="Background/SwipePager/Pages/Narration/Container/NarrationScrollContainer/NarrationTextContainer"]
+layout_mode = 2
+
+[node name="Combat" type="MarginContainer" parent="Background/SwipePager/Pages"]
+visible = false
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+mouse_filter = 2
+theme_override_constants/margin_left = 30
+theme_override_constants/margin_top = 30
+theme_override_constants/margin_right = 30
+theme_override_constants/margin_bottom = 30
+
+[node name="Container" type="VBoxContainer" parent="Background/SwipePager/Pages/Combat"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2

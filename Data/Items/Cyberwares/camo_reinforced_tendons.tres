@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=2 format=3 uid="uid://cx002t5jprkoj"]
+
+[ext_resource type="Script" uid="uid://bydjqbfypgjii" path="res://Scripts/DataTypes/ItemData.gd" id="1_p7bga"]
+
+[resource]
+script = ExtResource("1_p7bga")
+id = "camo_reinforced_tendons"
+name = "Camo Reinforced Tendons"
+description = "Military-grade augmentations that let you leap three stories effortlessly. Scratched and distressed in signature CAMO fashion."
+faction = 4
+rarity = 1
+is_removable = true
+moveset_id = ""
+effects_id = {}
+type = 5
+acc_subtype = 0
+top_subtype = 0
+bot_subtype = 0
+wep_subtype = 0
+con_subtype = 0
+cyb_subtype = 4
+metadata/_custom_type_script = "uid://bydjqbfypgjii"

@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=2 format=3 uid="uid://enbwxtumy7i5"]
+
+[ext_resource type="Script" uid="uid://bydjqbfypgjii" path="res://Scripts/DataTypes/ItemData.gd" id="1_lu04b"]
+
+[resource]
+script = ExtResource("1_lu04b")
+id = "ec_brew_coffee"
+name = "EC-Brew Coffee"
+description = "Who knew carbonation was the future of coffee? Just pop the tab and it brews in an instant, just never mind the sour aftertaste."
+faction = 0
+rarity = 0
+is_removable = true
+moveset_id = ""
+effects_id = {}
+type = 4
+acc_subtype = 0
+top_subtype = 0
+bot_subtype = 0
+wep_subtype = 0
+con_subtype = 2
+cyb_subtype = 0
+metadata/_custom_type_script = "uid://bydjqbfypgjii"

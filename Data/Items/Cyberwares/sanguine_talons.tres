@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=2 format=3 uid="uid://xatopffumosp"]
+
+[ext_resource type="Script" uid="uid://bydjqbfypgjii" path="res://Scripts/DataTypes/ItemData.gd" id="1_6lhrw"]
+
+[resource]
+script = ExtResource("1_6lhrw")
+id = "sanguine_talons"
+name = "Sanguine Talons"
+description = "While it may sound counterintuitive, pairing these deadly retractable claws with the 'Instinct' neuro-link even lets you type at 300 WPM like a true Sinth netrunner."
+faction = 2
+rarity = 2
+is_removable = true
+moveset_id = ""
+effects_id = {}
+type = 5
+acc_subtype = 0
+top_subtype = 0
+bot_subtype = 0
+wep_subtype = 0
+con_subtype = 0
+cyb_subtype = 3
+metadata/_custom_type_script = "uid://bydjqbfypgjii"

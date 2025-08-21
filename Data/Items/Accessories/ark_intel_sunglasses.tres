@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=2 format=3 uid="uid://bnmtq2e6v5cn5"]
+
+[ext_resource type="Script" uid="uid://bydjqbfypgjii" path="res://Scripts/DataTypes/ItemData.gd" id="1_jj2gq"]
+
+[resource]
+script = ExtResource("1_jj2gq")
+id = "ark_intel_sunglasses"
+name = "Ark Intel Sunglasses"
+description = "Standard-issue for ARK’s undercover officers, these timeless specs let ‘ganics keep up with premium cyberware, offering vital tracking and threat highlighting without implants."
+faction = 1
+rarity = 1
+is_removable = true
+moveset_id = ""
+effects_id = {}
+type = 0
+acc_subtype = 2
+top_subtype = 0
+bot_subtype = 0
+wep_subtype = 0
+con_subtype = 0
+cyb_subtype = 0
+metadata/_custom_type_script = "uid://bydjqbfypgjii"

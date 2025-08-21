@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=2 format=3 uid="uid://lcf6gylc1ycp"]
+
+[ext_resource type="Script" uid="uid://bydjqbfypgjii" path="res://Scripts/DataTypes/ItemData.gd" id="1_1fxea"]
+
+[resource]
+script = ExtResource("1_1fxea")
+id = "tactical_plate_carrier"
+name = "Tactical Plate Carrier"
+description = "Heavy-duty and nearly indestructible. Camo mercs wear this into the Dead Zone and come back grinning."
+faction = 4
+rarity = 0
+is_removable = true
+moveset_id = ""
+effects_id = {}
+type = 1
+acc_subtype = 0
+top_subtype = 3
+bot_subtype = 0
+wep_subtype = 0
+con_subtype = 0
+cyb_subtype = 0
+metadata/_custom_type_script = "uid://bydjqbfypgjii"

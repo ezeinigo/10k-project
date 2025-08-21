@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=2 format=3 uid="uid://dxig5nks8ctkd"]
+
+[ext_resource type="Script" uid="uid://bydjqbfypgjii" path="res://Scripts/DataTypes/ItemData.gd" id="1_08c16"]
+
+[resource]
+script = ExtResource("1_08c16")
+id = "xsight_corpo_oculars"
+name = "X-SIGHT Corpo Oculars"
+description = "The first budget-tier ocular from X-SIGHT specifically fine-tuned to highlight profit opportunities and liabilities with 78% accuracy. For actual threats, this unfortunately goes down to 50%."
+faction = 6
+rarity = 1
+is_removable = true
+moveset_id = ""
+effects_id = {}
+type = 5
+acc_subtype = 0
+top_subtype = 0
+bot_subtype = 0
+wep_subtype = 0
+con_subtype = 0
+cyb_subtype = 1
+metadata/_custom_type_script = "uid://bydjqbfypgjii"

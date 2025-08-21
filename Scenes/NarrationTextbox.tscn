@@ -1,0 +1,24 @@
+[gd_scene load_steps=3 format=3 uid="uid://cdhkplu4iwmyd"]
+
+[ext_resource type="FontFile" uid="uid://f72yirfh6fv" path="res://Resources/Fonts/Inconsolata-Regular.ttf" id="1_sbedb"]
+[ext_resource type="FontFile" uid="uid://crpmior00xco5" path="res://Resources/Fonts/Inconsolata-Bold.ttf" id="2_3wpe5"]
+
+[node name="NarrationText" type="RichTextLabel"]
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_colors/default_color = Color(0.968627, 0.941176, 0.941176, 1)
+theme_override_fonts/normal_font = ExtResource("1_sbedb")
+theme_override_fonts/italics_font = ExtResource("1_sbedb")
+theme_override_fonts/bold_italics_font = ExtResource("2_3wpe5")
+theme_override_fonts/bold_font = ExtResource("2_3wpe5")
+theme_override_font_sizes/bold_italics_font_size = 30
+theme_override_font_sizes/italics_font_size = 30
+theme_override_font_sizes/normal_font_size = 30
+theme_override_font_sizes/bold_font_size = 30
+bbcode_enabled = true
+text = "Lorem IpsumLorem IpsumLorem IpsumLorem IpsumLorem Ipsum"
+fit_content = true
+scroll_following = true
+autowrap_mode = 2
+horizontal_alignment = 3
+justification_flags = 161

@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://crpg5s517icqj"]
+
+[node name="Button" type="Button"]
+offset_left = 470.0
+offset_top = 226.0
+offset_right = 722.0
+offset_bottom = 294.0
+theme_override_font_sizes/font_size = 30
+text = "Test"

@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=2 format=3 uid="uid://yoj5mkp3xdgh"]
+
+[ext_resource type="Script" uid="uid://bydjqbfypgjii" path="res://Scripts/DataTypes/ItemData.gd" id="1_aphxn"]
+
+[resource]
+script = ExtResource("1_aphxn")
+id = "naomi_autopistol"
+name = "Naomi's Auto-pistol"
+description = "For someone as harmless as her, it hardly matters if it jams every third shot."
+faction = 4
+rarity = 3
+is_removable = false
+moveset_id = ""
+effects_id = {}
+type = 3
+acc_subtype = 0
+top_subtype = 0
+bot_subtype = 0
+wep_subtype = 3
+con_subtype = 0
+cyb_subtype = 0
+metadata/_custom_type_script = "uid://bydjqbfypgjii"

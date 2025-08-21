@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=2 format=3 uid="uid://d2i60hihwet7r"]
+
+[ext_resource type="Script" uid="uid://bydjqbfypgjii" path="res://Scripts/DataTypes/ItemData.gd" id="1_stih6"]
+
+[resource]
+script = ExtResource("1_stih6")
+id = "ark_peaked_cap"
+name = "Ark Peaked Cap"
+description = "Effortlessly completes the mid-level-officer-who-thinks-they’re-untouchable look."
+faction = 1
+rarity = 1
+is_removable = true
+moveset_id = ""
+effects_id = {}
+type = 0
+acc_subtype = 1
+top_subtype = 0
+bot_subtype = 0
+wep_subtype = 0
+con_subtype = 0
+cyb_subtype = 0
+metadata/_custom_type_script = "uid://bydjqbfypgjii"

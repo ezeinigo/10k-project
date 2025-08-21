@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="NPCData" load_steps=2 format=3 uid="uid://qpkds0vh65x6"]
+
+[ext_resource type="Script" uid="uid://cnmmo8h52ic5n" path="res://Scripts/DataTypes/NpcData.gd" id="1_qgu86"]
+
+[resource]
+script = ExtResource("1_qgu86")
+name = "Guin"
+alignment = 1
+standing = 0
+health = 100
+strength = 5
+intelligence = 5
+reflexes = 5
+charisma = 5
+allied_factions = Array[int]([0])
+enemy_factions = Array[int]([])
+metadata/_custom_type_script = "uid://cnmmo8h52ic5n"

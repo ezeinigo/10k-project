@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="PlayerData" load_steps=2 format=3 uid="uid://dgjr6pdcypfq2"]
+
+[ext_resource type="Script" uid="uid://lbfecaw2uxjj" path="res://Scripts/DataTypes/PlayerData.gd" id="1_o1eyu"]
+
+[resource]
+script = ExtResource("1_o1eyu")
+inventory_counts = {}
+equipped = {
+"acc_eyes": "",
+"acc_face": "",
+"acc_head": "",
+"bottom_inner": "",
+"bottom_outer": "",
+"cyber_arms": "",
+"cyber_body": "",
+"cyber_legs": "",
+"cyber_sys1": "",
+"cyber_sys2": "",
+"cyber_sys3": "",
+"primary": "",
+"secondary": "",
+"top_inner": "",
+"top_outer": ""
+}
+cyber_enabled = {
+"cyber_arms": false,
+"cyber_body": false,
+"cyber_legs": false,
+"cyber_sys1": false,
+"cyber_sys2": false,
+"cyber_sys3": false
+}
+metadata/_custom_type_script = "uid://lbfecaw2uxjj"

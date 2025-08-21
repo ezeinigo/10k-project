@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=2 format=3 uid="uid://bf8hqwmuvdo70"]
+
+[ext_resource type="Script" uid="uid://bydjqbfypgjii" path="res://Scripts/DataTypes/ItemData.gd" id="1_o0leb"]
+
+[resource]
+script = ExtResource("1_o0leb")
+id = "neon_demon_mask"
+name = "Neon Demon Mask"
+description = "A flickering visor that distorts the wearer’s face into a shifting, predatory grin. Haven patrols are known for these bright white glowing masks, making them especially noticeable at night."
+faction = 2
+rarity = 0
+is_removable = true
+moveset_id = ""
+effects_id = {}
+type = 0
+acc_subtype = 4
+top_subtype = 0
+bot_subtype = 0
+wep_subtype = 0
+con_subtype = 0
+cyb_subtype = 0
+metadata/_custom_type_script = "uid://bydjqbfypgjii"

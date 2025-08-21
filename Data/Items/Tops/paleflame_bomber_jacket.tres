@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=2 format=3 uid="uid://b5graa6bveycp"]
+
+[ext_resource type="Script" uid="uid://bydjqbfypgjii" path="res://Scripts/DataTypes/ItemData.gd" id="1_vvfpw"]
+
+[resource]
+script = ExtResource("1_vvfpw")
+id = "paleflame_bomber_jacket"
+name = "'Pale Flame' Bomber Jacket"
+description = "The jacket that saved NothingPersonal from bankruptcy with its patented ‘S-Layer’ fabric that creates the illusion of permanent flames. But this pearlescent colorway in particular remains a true cult-classic."
+faction = 2
+rarity = 2
+is_removable = true
+moveset_id = ""
+effects_id = {}
+type = 1
+acc_subtype = 0
+top_subtype = 2
+bot_subtype = 0
+wep_subtype = 0
+con_subtype = 0
+cyb_subtype = 0
+metadata/_custom_type_script = "uid://bydjqbfypgjii"

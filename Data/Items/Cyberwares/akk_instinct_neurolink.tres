@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=2 format=3 uid="uid://ctur2l228us7n"]
+
+[ext_resource type="Script" uid="uid://bydjqbfypgjii" path="res://Scripts/DataTypes/ItemData.gd" id="1_u52re"]
+
+[resource]
+script = ExtResource("1_u52re")
+id = "akk_instinct_neurolink"
+name = "AKK Instinct Neuro-Link"
+description = "The best blade neuro-link you can buy in Haven. Even used by the legendary Ayue Xiang herself."
+faction = 0
+rarity = 2
+is_removable = true
+moveset_id = ""
+effects_id = {}
+type = 5
+acc_subtype = 0
+top_subtype = 0
+bot_subtype = 0
+wep_subtype = 0
+con_subtype = 0
+cyb_subtype = 1
+metadata/_custom_type_script = "uid://bydjqbfypgjii"

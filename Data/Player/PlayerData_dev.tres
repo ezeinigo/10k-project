@@ -1,0 +1,51 @@
+[gd_resource type="Resource" script_class="PlayerData" load_steps=2 format=3 uid="uid://d1pp0wud2iph5"]
+
+[ext_resource type="Script" uid="uid://lbfecaw2uxjj" path="res://Scripts/DataTypes/PlayerData.gd" id="1_i8gw5"]
+
+[resource]
+script = ExtResource("1_i8gw5")
+inventory_counts = {
+"akk_instinct_neurolink": 1,
+"ark_intel_sunglasses": 1,
+"ark_peaked_cap": 1,
+"camo_reinforced_tendons": 1,
+"deep_black_stimulants": 1,
+"ec_brew_coffee": 1,
+"faux_leather_pants": 1,
+"gehena_mk2_autopistol": 1,
+"lattice_netrunning_suit": 1,
+"naomi_autopistol": 1,
+"neon_demon_mask": 1,
+"paleflame_bomber_jacket": 1,
+"radioactive_bopis": 3,
+"sanguine_ripper_blade": 1,
+"sanguine_talons": 1,
+"tactical_plate_carrier": 1,
+"xsight_corpo_oculars": 1
+}
+equipped = {
+"acc_eyes": "neon_demon_mask",
+"acc_face": "neon_demon_mask",
+"acc_head": "neon_demon_mask",
+"bottom_inner": "",
+"bottom_outer": "",
+"cyber_arms": "",
+"cyber_body": "",
+"cyber_legs": "",
+"cyber_sys1": "akk_instinct_neurolink",
+"cyber_sys2": "",
+"cyber_sys3": "",
+"primary": "naomi_autopistol",
+"secondary": "gehena_mk2_autopistol",
+"top_inner": "tactical_plate_carrier",
+"top_outer": "tactical_plate_carrier"
+}
+cyber_enabled = {
+"cyber_arms": false,
+"cyber_body": false,
+"cyber_legs": false,
+"cyber_sys1": true,
+"cyber_sys2": false,
+"cyber_sys3": false
+}
+metadata/_custom_type_script = "uid://lbfecaw2uxjj"

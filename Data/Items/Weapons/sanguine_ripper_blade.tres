@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=2 format=3 uid="uid://c7axnb10givhd"]
+
+[ext_resource type="Script" uid="uid://bydjqbfypgjii" path="res://Scripts/DataTypes/ItemData.gd" id="1_u3scs"]
+
+[resource]
+script = ExtResource("1_u3scs")
+id = "sanguine_ripper_blade"
+name = "Sanguine Ripper Blade"
+description = "A serrated monofilament cleaver that hums with each strike like a true statement piece."
+faction = 0
+rarity = 2
+is_removable = true
+moveset_id = ""
+effects_id = {}
+type = 3
+acc_subtype = 0
+top_subtype = 0
+bot_subtype = 0
+wep_subtype = 1
+con_subtype = 0
+cyb_subtype = 0
+metadata/_custom_type_script = "uid://bydjqbfypgjii"

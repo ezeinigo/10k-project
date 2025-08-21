@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=2 format=3 uid="uid://ddajjgwceqmw7"]
+
+[ext_resource type="Script" uid="uid://bydjqbfypgjii" path="res://Scripts/DataTypes/ItemData.gd" id="1_h2bwy"]
+
+[resource]
+script = ExtResource("1_h2bwy")
+id = "radioactive_bopis"
+name = "Radio-Active Bopis Meal"
+description = "A hearty meal infused with Radio-Active’s proprietary ‘EnerGlo’ isotopes, ensuring every bite is as stimulating as it is flavorful. Guaranteed!
+
+\"When you need energy that lasts, choose Radio-Active!\""
+faction = 0
+rarity = 0
+is_removable = true
+moveset_id = ""
+effects_id = {}
+type = 4
+acc_subtype = 0
+top_subtype = 0
+bot_subtype = 0
+wep_subtype = 0
+con_subtype = 1
+cyb_subtype = 0
+metadata/_custom_type_script = "uid://bydjqbfypgjii"
